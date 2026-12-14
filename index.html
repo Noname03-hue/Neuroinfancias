@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neuro-Infancias | Orientación para hoy, apoyo para su mañana</title>
+    <style>
+        :root {
+            --primary: #5c3577;
+            --primary-light: #7b4aa1;
+            --secondary: #689f38;
+            --accent: #f59e0b;
+            --heart: #e53935;
+            --light: #fcfbfe;
+            --dark: #2d1e3a;
+            --gray: #6c757d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f7f5f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(92, 53, 119, 0.15);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .slogan {
+            font-style: italic;
+            font-size: 0.95rem;
+            opacity: 0.95;
+            color: #fce7f3;
+        }
+
+        nav {
+            background-color: var(--dark);
+            display: flex;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: white;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        nav button:hover, nav button.active {
+            background-color: var(--secondary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            border-top: 4px solid var(--primary);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        h1, h2, h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            border: 1px solid #ede7f6;
+            border-radius: 10px;
+            padding: 1.5rem;
+            background: #fff;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 12px rgba(92, 53, 119, 0.08);
+        }
+
+        .qr-box {
+            background: #f7f5f9;
+            padding: 1rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1rem;
+            border: 1px solid #e1d7ec;
+        }
+
+        .qr-box img {
+            max-width: 220px;
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 6px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.6rem 1.4rem;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+        }
+
+        .flip-card {
+            background-color: transparent;
+            height: 220px;
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .flip-card-front {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .flip-card-back {
+            background-color: var(--secondary);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 600px;
+        }
+
+        input, textarea, select {
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 550px;
+            width: 90%;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="logo.png" alt="Logo" style="max-width: 150px; height: auto;">
+            <div>
+                <h2>NEURO-INFANCIAS</h2>
+                <div class="slogan">Orientación para hoy, apoyo para su mañana</div>
+            </div>
+        </div>
+        <button class="btn" onclick="openModal()">Significado del Logo</button>
+    </header>
+
+    <nav>
+        <button class="active" onclick="showTab('inicio', event)">Inicio & Institucional</button>
+        <button onclick="showTab('organigrama', event)">Estructura Orgánica</button>
+        <button onclick="showTab('multimedia', event)">Videos & Audios</button>
+        <button onclick="showTab('rh', event)">Recursos Humanos & Evaluaciones</button>
+        <button onclick="showTab('investigacion', event)">Investigación & Divulgación</button>
+    </nav>
+
+    <div class="container">
+        <!-- Inicio e Institucional -->
+        <div id="inicio" class="tab-content active">
+            <h2>Objetivo general.</h2>
+            <p>Brindar un servicio de atención psicológica a niños y niñas con trastornos del neurodesarrollo y sus familias en el municipio de Santa María Atzompa, con la finalidad de brindar herramientas aplicables a la vida cotidiana que fortalezcan la autonomía, la regulación emocional y los procesos cognitivos.</p>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>Objetivos específicos</h3>
+                    <p>• Evaluar el grado alteración cognitiva, educativa o afectiva producto de los trastornos del neurodesarrollo.<br>• Identificar las principales necesidades de niños y niñas con trastornos del neurodesarrollo en relación con actividades de su cotidianidad.<br>• Diseñar planes de intervención psicológica de acuerdo con las necesidades y características del infante.</p>
+                </div>
+                <div class="card">
+                    <h3>MISIÓN</h3>
+                    <p>Brindar orientación psicológica cercana, accesible e individualizada a las infancias de 6 a 12 años con trastornos del neurodesarrollo y sus familias en Santa María Atzompa, Oaxaca, proporcionando herramientas que favorezcan la autonomía, la comunicación y la convivencia.</p>
+                </div>
+                <div class="card">
+                    <h3>VISIÓN</h3>
+                    <p>Ser un espacio de orientación psicológica reconocido por brindar acompañamiento a niños y niñas con trastornos del neurodesarrollo y sus familias, ampliando nuestro alcance a diferentes comunidades y regiones de Oaxaca.</p>
+                </div>
+            </div>
+
+            <div class="grid" style="margin-top: 1.5rem;">
+                <div class="card">
+                    <h3>CULTURA</h3>
+                    <p>La cultura empresarial estará orientada al respeto, empatía, inclusión, responsabilidad, compromiso, colaboración, confidencialidad y bienestar familiar e infantil.</p>
+                </div>
+                <div class="card">
+                    <h3>VALORES</h3>
+                    <p>Respeto<br>Empatía<br>Responsabilidad<br>Compromiso<br>Dignidad<br>Inclusión<br>Respeto<br>Adaptación<br>Confidencialidad</p>
+                </div>
+                <div class="card">
+                    <h3>FILOSOFIA</h3>
+                    <p>En NEURO-INFANCIAS creemos que cada niño tiene capacidades únicas y merece ser comprendido, respetado y acompañado en su desarrollo. Por ello, trabajamos con empatía, respeto e inclusión, brindando orientación a las familias para fortalecer la autonomía y el bienestar infantil.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estructura Orgánica -->
+        <div id="organigrama" class="tab-content">
+            <h2>Estructura Orgánica</h2>
+            <img src="organigrama.jpeg" alt="Organigrama NEURO-INFANCIAS" style="width: 100%; max-width: 850px; height: auto; border-radius: 8px; display: block; margin: 1rem auto 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+            <div class="grid">
+                <div class="card">
+                    <h3>Dirección Neuropsicológica</h3>
+                    <p>Supervisión clínica de diagnósticos e intervenciones especializadas.</p>
+                </div>
+                <div class="card">
+                    <h3>Área de Psicopedagogía</h3>
+                    <p>Adaptaciones escolares y estrategias de aprendizaje personalizado.</p>
+                </div>
+                <div class="card">
+                    <h3>Unidad de Terapia Familiar</h3>
+                    <p>Orientación a padres y contención socioemocional del entorno del niño.</p>
+                </div>
+                <div class="card">
+                    <h3>Investigación y Evaluación</h3>
+                    <p>Aplicación de baterías psicométricas y desarrollo de protocolos clínicos.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Multimedia -->
+        <div id="multimedia" class="tab-content">
+            <h2>Videos & Audios</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>VIDEO DE BIENVENIDA</h3>
+                    <div class="qr-box">
+                        <img src="bienvenida.jpeg" alt="QR Video de Bienvenida">
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>VIDEO DE INDUCCIÓN</h3>
+                    <div class="qr-box">
+                        <img src="induccion.jpeg" alt="QR Video de Inducción">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RH y Evaluaciones -->
+        <div id="rh" class="tab-content">
+            <h2>Recursos Humanos & Evaluaciones</h2>
+
+            <h3 style="margin-top: 1.5rem;">Convocatoria de Puestos de Trabajo</h3>
+            <p>Buscamos neuropsicólogos/as infantiles, terapeutas de lenguaje y psicopedagogos comprometidos con la infancia.</p>
+            <img src="lol.png" alt="Convocatoria Director/a Asistente Ejecutivo - NEUROINFANCIAS" style="width: 100%; height: auto; border-radius: 8px; display: block; margin-top: 1rem;[span_0](start_span)"[span_0](end_span)>
+
+            <h3 style="margin-top: 1.5rem;">Solicitud de Entrevista Laboral</h3>
+            <form onsubmit="alert('Postulación recibida en Neuro-Infancias. Nos comunicaremos pronto.'); return false;">
+                <input type="text" placeholder="Nombre completo del aspirante" required>
+                <input type="email" placeholder="Correo electrónico de contacto" required>
+                <select required>
+                    <option value="">Selecciona la vacante de interés</option>
+                    <option value="neuro">Neuropsicólogo/a Infantil</option>
+                    <option value="terapeuta">Terapeuta de Lenguaje / Ocupacional</option>
+                    <option value="psicopedagogo">Psicopedagogo/a Clínico</option>
+                </select>
+                <textarea rows="4" placeholder="Describe brevemente tu experiencia con la población infantil..." required></textarea>
+                <button type="submit" class="btn">Enviar Candidatura</button>
+            </form>
+
+            <h3 style="margin-top: 2rem;">PRUEBAS PSICOMETRICAS</h3>
+            <div class="grid">
+                <div class="card">
+                    <h3>PRUEBAS PSICOMETRICAS</h3>
+                    <div class="qr-box">
+                        <img src="pruebas.jpeg" alt="QR Pruebas Psicométricas">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Investigación y Divulgación -->
+        <div id="investigacion" class="tab-content">
+            <h2>Investigación & Divulgación</h2>
+
+            <h3 style="margin-top: 1.5rem;">Investigaciones del Centro</h3>
+            <div class="card" style="margin-bottom: 1.5rem;">
+                <h4>Impacto de la Estimulación Neuropsicológica Temprana en Niños con Dificultades del Aprendizaje</h4>
+                <p>Estudio clínico sobre la plasticidad cerebral y la mejora de las funciones ejecutivas en edad preescolar y primaria.</p>
+            </div>
+
+            <h3>Mitos y Realidades del Neurodesarrollo (Haz clic o pasa el cursor)</h3>
+            <div class="grid">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h4>Mito</h4>
+                            <p>"Si no habla a los 3 años, ya se le pasará solo con el tiempo."</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Realidad</h4>
+                            <p>La evaluación temprana permite detectar a tiempo desfases en el desarrollo del lenguaje y brindar apoyos oportunos.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h4>Mito</h4>
+                            <p>"El TDAH es solo falta de disciplina en casa."</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Realidad</h4>
+                            <p>El TDAH es una condición del neurodesarrollo con base biológica que requiere intervención especializada e interdisciplinaria.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem;">Tarjeta de Presentación Digital</h3>
+            <div class="card" style="max-width: 500px; border-left: 5px solid var(--primary);">
+                <img src="tarjeta.png" alt="Tarjeta de presentación NEURO-INFANCIAS" style="width: 100%; height: auto; border-radius: 8px; display: block;[span_1](start_span)"[span_1](end_span)>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Explicativo del Logo -->
+    <div id="logoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h3 style="color: var(--primary);">Significado del Logo e Identidad</h3>
+            <p style="margin-top: 1rem;">El diseño del logotipo de <strong>NEURO-INFANCIAS</strong> integra tres elementos fundamentales: El Abrazo Familiar representa la contención, amor y protección activa de los padres rodeando a su hijo. El Sol de Rompecabezas simboliza el cerebro infantil en desarrollo, donde cada pieza encaja para representar la neurodiversidad y el aprendizaje. El Corazón Base refleja la empatía y la calidez humana como pilar fundamental de nuestra labor clínica.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 NEURO-INFANCIAS - Centro de Orientación y Atención Infantil.</p>
+        <div class="social-links">
+            <a href="https://instagram.com" target="_blank">Instagram</a>
+            <a href="https://facebook.com" target="_blank">Facebook</a>
+        </div>
+    </footer>
+
+    <script>
+        function showTab(tabId, evt) {
+            var contents = document.querySelectorAll('.tab-content');
+            var buttons = document.querySelectorAll('nav button');
+
+            for (var i = 0; i < contents.length; i++) {
+                contents[i].classList.remove('active');
+            }
+            for (var j = 0; j < buttons.length; j++) {
+                buttons[j].classList.remove('active');
+            }
+
+            var target = document.getElementById(tabId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            var activeBtn = (evt && evt.currentTarget) ? evt.currentTarget : Array.prototype.slice.call(buttons).find(function(b) {
+                var attr = b.getAttribute('onclick');
+                return attr && attr.indexOf("'" + tabId + "'") !== -1;
+            });
+
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+        }
+
+        function openModal() {
+            document.getElementById('logoModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('logoModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            var modal = document.getElementById('logoModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        };
+    </script>
+</body>
+</html>
